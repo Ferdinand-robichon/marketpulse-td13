@@ -71,7 +71,7 @@ def calculate_period_return(prices):
     if first_close == 0.0:
         raise ZeroDivisionError("Initial price cannot be zero.")
 
-    return ((last_close / first_close) + 1.0) * 100.0
+    return ((last_close / first_close) - 1.0) * 100.0
 
 
 def calculate_base_100(prices):
