@@ -123,3 +123,28 @@ def calculate_relative_performance(instrument_return, benchmark_return):
         float: Difference in percentage points (pts).
     """
     return instrument_return - benchmark_return
+
+
+def calculate_max_drawdown(prices):
+    """
+    Calculate the largest drop from a previous peak, in percent.
+
+    Args:
+        prices (list): Chronologically sorted list of observations.
+
+    Returns:
+        float: Maximum drawdown (e.g., -25.0 for a 25% drop), 0.0 if prices never fall.
+
+    Raises:
+        ValueError: If the series is empty.
+    """
+    if not prices:
+        raise ValueError("Cannot compute drawdown on an empty series.")
+
+    peak = float(prices[0]["close"])
+    max_drawdown = 0.0
+    for row in prices:
+        close = float(row["close"])
+        peak = max(peak, close)
+        max_drawdown = min(max_drawdown, (close / peak - 1.0) * 100.0)
+    return max_drawdown
