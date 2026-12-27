@@ -1,6 +1,6 @@
 import pytest
 
-from analytics import calculate_base_100, calculate_period_return
+from analytics import calculate_base_100, calculate_max_drawdown, calculate_period_return
 
 
 def make_prices(*closes):
@@ -30,3 +30,8 @@ def test_calculate_period_return_single_price_is_zero():
 def test_calculate_base_100_empty_series_raises():
     with pytest.raises(ValueError):
         calculate_base_100([])
+
+
+# Plus haut a 120, puis baisse a 90 : 90 / 120 - 1 = -25 %
+def test_calculate_max_drawdown_matches_hand_calculation():
+    assert calculate_max_drawdown(make_prices(100, 120, 90, 110)) == pytest.approx(-25.0)
