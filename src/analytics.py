@@ -10,6 +10,8 @@ Every function takes canonical observation dictionaries
 (date, ticker, open, high, low, close, volume) and has no side effects.
 """
 
+import os
+
 
 def index_by_date(prices):
     """
