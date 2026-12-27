@@ -35,3 +35,9 @@ def test_calculate_base_100_empty_series_raises():
 # Plus haut a 120, puis baisse a 90 : 90 / 120 - 1 = -25 %
 def test_calculate_max_drawdown_matches_hand_calculation():
     assert calculate_max_drawdown(make_prices(100, 120, 90, 110)) == pytest.approx(-25.0)
+
+
+# Prix de cloture manquant
+def test_calculate_period_return_missing_close_raises():
+    with pytest.raises(ValueError):
+        calculate_period_return(make_prices(100, None))

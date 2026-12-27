@@ -59,11 +59,13 @@ def calculate_period_return(prices):
         float: Percentage return (e.g., 6.48 for +6.48%).
 
     Raises:
-        ValueError: If the series is empty.
+        ValueError: If the series is empty or if the first or last close is missing.
         ZeroDivisionError: If the first close is zero.
     """
     if not prices:
         raise ValueError("Cannot compute return on an empty series.")
+    if prices[0]["close"] is None or prices[-1]["close"] is None:
+        raise ValueError("Cannot compute return with a missing close price.")
 
     first_close = float(prices[0]["close"])
     last_close = float(prices[-1]["close"])
