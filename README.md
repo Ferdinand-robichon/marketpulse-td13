@@ -502,3 +502,19 @@ This README intentionally does not display CI, security, release or license badg
 **Course:** MESIFI472326 - Python, Git, Linux  
 **School:** ESILV - A4  
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
+
+## TD 13 : intégration continue
+
+`ci.yml` lance le lint (ruff) puis les tests (pytest) sur chaque pull request. `release.yml` relance cette CI à chaque merge dans `main`, calcule la version suivante avec `scripts/next_version.sh` et pousse le tag.
+
+**Question 1. Pourquoi `ruff format --check .` et non `ruff format .` ?**
+Avec `--check`, ruff vérifie le format sans modifier les fichiers, et le job échoue si un fichier est mal formaté. Sans `--check`, ruff corrigerait les fichiers sur la machine de GitHub, le job serait vert, et les corrections seraient perdues à la fin du job.
+
+**Question 2. Pourquoi `def check_result():` est-il un problème ?**
+Pytest ne lance que les fonctions dont le nom commence par `test`. `check_result` n'est donc jamais exécutée. La CI est verte alors que rien n'a été vérifié.
+
+**Question 3. Pourquoi `fetch-depth: 0` dans le job `version` ?**
+Par défaut, `actions/checkout` ne récupère que le dernier commit, sans les tags. Le job `version` a besoin du dernier tag et de tous les commits faits depuis. Le lint et les tests ont seulement besoin du code actuel.
+
+**Question 4. Pourquoi `release.yml` appelle-t-il `ci.yml` avec `uses:` ?**
+La CI fait ainsi partie du même workflow, et `needs: ci` empêche de créer un tag si elle échoue. Si `ci.yml` tournait à part sur `main`, les deux workflows seraient indépendants et un tag pourrait être créé sur du code cassé. Cela évite aussi de recopier les jobs.
